@@ -10,4 +10,8 @@ __Note:__ Xdiagram is a research prototype, not a fully-fledged product. Althoug
 * Download this [zip file](https://github.com/andre-santos-pt/xdiagram/releases/tag/0.2) and unpack it inside the _dropins_ folder of your Eclipse installation.
 
 ### Getting started
-You can follow our [[tutorial]].
+* Obtain an Ecore project
+
+* Select an **.ecore** file and on the context menu _New_ > _Project..._ > _Xdiagram_ > _Xdiagram Project_
+
+If the Xdiagram project was successfully created, you should have it up and running. For detailed information you can follow our [[tutorial]].
