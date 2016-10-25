@@ -6,7 +6,7 @@ __Note:__ Xdiagram is a research prototype, not a fully-fledged product. Althoug
 * Java 8
 
 ### Xdiagram plugin
-* Download this [zip file]() and unpack inside the _dropins_ folder of your Eclipse installation
+* Download this [zip file](https://github.com/andre-santos-pt/xdiagram/releases/tag/0.2) and unpack inside the _dropins_ folder of your Eclipse installation
 
 ### Getting started
 You can follow our [[tutorial]].
