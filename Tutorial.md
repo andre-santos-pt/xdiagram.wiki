@@ -75,18 +75,7 @@ node Entity rectangle {
 ```
 
 
-### if _(conditional features)_
-```
-node Entity rectangle {
-	...	
-	child label {
-		text "<<abstract>>";
-		position 50% 0;
-		size 150 15;
-		invisible if abstract = false;	
-	}
-}
-```
+
 
 ### _node containment_
 ```
@@ -137,6 +126,37 @@ link class Association source Entity.associations target to {
 		text cardinality;
 		font 16;
 	}	
+	decorator 100% arrow {
+		invisible if type <> REFERENCE;
+		size 10 10;
+	}
+}
+```
+
+### _conditional features_
+
+**if** and **invisible**
+```
+node Entity rectangle {
+	...	
+	child label {
+		text "<<abstract>>";
+		position 50% 0;
+		size 150 15;
+		invisible if abstract = false;	
+	}
+}
+```
+
+```
+link class Association source Entity.associations target to {
+	...	
+	decorator 0% rhombus {
+		size 20 20;
+		background black if type = COMPOSITION;
+		background white if type = AGGREGATION;
+		invisible if type = REFERENCE;
+	}
 	decorator 100% arrow {
 		invisible if type <> REFERENCE;
 		size 10 10;
