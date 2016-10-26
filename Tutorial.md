@@ -1,7 +1,4 @@
-This is a tutorial for experimenting with Xdiagram. We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model. The following figure presents a diagrammatic view of the Ecore model.
-
-![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualmodel.png)
-
+This is a tutorial for experimenting with Xdiagram. We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model. 
 ----
 1 Import the our example [Ecore project](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualModelEclipseProj.zip) into your workspace.
 
@@ -30,6 +27,11 @@ diagram Package {
 }
 ```
 ----
+The following figure presents a diagrammatic view of the Ecore model for which we are going to define a diagram for. The following code snippets will have hard links to the elements of the Ecore model.
+
+![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualmodel.png)
+
+----
 ### metamodel
 The header **metamodel** is mandatory and relates to the Ecore model. The **plugin-id** refers to the id of the plugin that contains the Ecore model for which we are defining a diagram. The **ecore-file** is the relative path inside that plugin to the **.ecore** file. 
 - This information has to be accurate given that it will be used to bind the Xdiagram elements to the Ecore model.
@@ -48,22 +50,24 @@ diagram Package {
 We could have multiple **contains** declarations, as long as they have different types, and that those types are not compatible with each other.
 
 ### node
+Each class whose objects we want to represent as nodes in the diagram has to be included in a declaration of a **node** element. Further, a figure has to be associated to the node. The following example is the definition of the _Entity_ node of our example as a rectangle.
 ```
 node Entity rectangle {
 	size 200 100 resizable;
 	corner 20;
-	background lightgray;
+	background white;
 }
 ```
+The first items contained in this element are the visual features of the referred figure, such as **size** (in pixels (_width_, _height_)), **background** color, etc. Not all figures have the same features, for instance, only the **rectangle** figure has the **corner** feature for defining round corners. One may use **invisible** figures, which are particularly useful to form a composition of figures.
 
-### node.child
-
+### child
+Nodes may have **child** elements, which are defined after the enumeration of visual features These child elements are basically figure that will be contained under the parent figure of the node. These elements refer to a figure, and their enclosed contents resemble the ones of **node**. Child elements can refer to attributes of the node class. The following example shows two child figures of the _Entity_ node, namely a **label** for the entity name, and an horizontal line (**hline**) bellow. The label **text** refers to the _name_ of _Entity_.
 ```
 node Entity rectangle {
 	...	
 	child label {
 		position 50% 15;
-		text edit:name;
+		text name;
 		size 150 15;
 		font 16;
 	}
@@ -73,11 +77,15 @@ node Entity rectangle {
 	}	
 }
 ```
+The above snippet also illustrates two other features, relative positioning and dimensioning of child elements. 
 
+The **position** of child elements (_x_, _y_) is relative to the parent figure and given in pixels. When writing a **%** after one of the coordinates, we are denoting that the position is a proportion of the parent (in the example, 50% corresponds to the horizontal middle). In this case, the range of valid values is within [0, 100]. 
 
-
+Concerning **size**, we may write a **]** after the values to denote that the dimension is attached to the opposite end (right for width, bottom for height). In the example, the horizontal line size (only one dimension) is attached to the right of the parent rectangle, implying that if the node is redimensioned the line grows accordingly. 
 
 ### _node containment_
+Nodes may contain other nodes. This is achieved by having one of its child elements having a **contains** declaration that refers to a _containment reference_ of the node class, analogously to the case of diagram explained previously. The following snippet presents an **invisible** child element of _Entity_ node to hold its _attributes_.
+
 ```
 node Entity rectangle {
 	...
@@ -88,7 +96,12 @@ node Entity rectangle {
 		layout vertical;
 	}
 }
+```
 
+**layout**
+
+Even if the _Entity_ node defines a placeholder for _Attribute_ objects, we haven't so far defined how these are represented. This is achieved by defining a separate **node** element for describing how _Attribute_ objects are depicted, as showed in the following snippet. 
+```
 node Attribute label {
 	size 10] 20;
 	text "- " edit: name " : " type;
@@ -96,6 +109,8 @@ node Attribute label {
 	align left;
 }
 ```
+mixed text
+
 
 ### link reference
 ```
