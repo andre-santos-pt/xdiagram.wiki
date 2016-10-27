@@ -40,18 +40,18 @@ The header **metamodel** is mandatory and relates to the Ecore model. The **plug
 - Primarily, Xdiagram will try to load the .ecore from the workspace, by matching project name with **plugin-id** and locating the Ecore model according to **ecore-file**. This will be the typical case in development settings where both the Ecore and Xdiagram models are co-located in the workspace. Otherwise, when running the diagram editors, the Ecore model is located by plugin id.
 
 ### diagram
-Immediately after the **metamodel** header, we have to define the **diagram** element . This is a single element that has to be defined in every Xdiagram specification. In our example, _Package_ is the root class, implying that an instance of the diagram represents an instance of _Package_. 
+Immediately after the **metamodel** header, we have to define the **diagram** element . This is a single element that has to be defined in every Xdiagram specification. In our example, _Package_ is the root class, implying that an instance of the diagram represents an instance of it. 
 
-A diagram holds objects, whose type have to be compatible with one of the _containment references_ of the root class. This is defined through the **contains** primitive. In our example, _Package_ has only one containment reference _entities_ to hold _Entity_ objects, which we'll use here.  
+A diagram holds objects, whose type have to be compatible with one of the _containment references_ of the root class. This is defined through **contains** declarations. In our example, _Package_ has only one containment reference (_entities_) to hold _Entity_ objects, which we'll use here.  
 ```
 diagram Package {
    contains entities;
 }
 ```
-We could have multiple **contains** declarations, as long as they have different types, and that those types are not compatible with each other.
+We can have multiple **contains** declarations, as long as they have different types, which cannot be compatible (there must not exist type-subtype relations. Type compatibility is disallowed, because otherwise there would ambiguity when adding a new node in the diagram regarding to which reference it should be added to.
 
 ### node
-Each class whose objects we want to represent as nodes in the diagram has to be included in a declaration of a **node** element. Further, a figure has to be associated to the node. The following example is the definition of the _Entity_ node of our example as a rectangle.
+For each class whose objects we want to represent as nodes in the diagram, we have to include a **node** declaration. Such a declaration has to associate a figure with the node, implying that those objects will be depicted using that figure. The following example is the definition of the _Entity_ nodes of our example as rectangles.
 ```
 node Entity rectangle {
 	size 200 100 resizable;
@@ -59,10 +59,10 @@ node Entity rectangle {
 	background white;
 }
 ```
-The first items contained in this element are the visual features of the referred figure, such as **size** (in pixels (_width_, _height_)), **background** color, etc. Not all figures have the same features, for instance, only the **rectangle** figure has the **corner** feature for defining round corners. One may use **invisible** figures, which are particularly useful to form a composition of figures.
+The first items enclosed in the **node** declaration are the visual features of the referred figure, such as **size** (in pixels: _width_ _height_), **background** color, etc. Not all figures have the same features, for instance, only the **rectangle** figure has the **corner** feature for defining round corners (as shown in the example). One may use **invisible** figures, which are particularly useful to form a composition of regular figures.
 
 ### child
-Nodes may have **child** elements, which are defined after the enumeration of visual features These child elements are basically figure that will be contained under the parent figure of the node. These elements refer to a figure, and their enclosed contents resemble the ones of **node**. Child elements can refer to attributes of the node class. The following example shows two child figures of the _Entity_ node, namely a **label** for the entity name, and an horizontal line (**hline**) bellow. The label **text** refers to the _name_ of _Entity_.
+Nodes may contain **child** figures, which are defined after the enumeration of visual features. These child figures will be contained in the parent figure of the node. The enclosed declarations of child elements are given in the same manner as in **node**. The attributes of class that the node is representing may be referred in the features of both the top-level child figures. The following example shows two child figures of the _Entity_ node, namely a **label** for the entity name, and an horizontal line (**hline**) below. The label **text** refers to the attribute _name_ of _Entity_.
 ```
 node Entity rectangle {
 	...	
