@@ -140,20 +140,8 @@ link class Association source Entity.associations target to {
 }
 ```
 
-### _conditional features_
-
-**if** and **invisible**
-```
-node Entity rectangle {
-	...	
-	child label {
-		text "<<abstract>>";
-		position 50% 0;
-		size 150 15;
-		invisible if abstract = false;	
-	}
-}
-```
+### if 
+_conditional features_
 
 ```
 link class Association source Entity.associations target to {
