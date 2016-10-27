@@ -1,5 +1,4 @@
 # Tutorial
-
 This is a tutorial that goes through the main features of Xdiagram.  
 ----
 1 We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model.Import our example [Ecore project](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualModelEclipseProj.zip) into your workspace.
@@ -72,18 +71,14 @@ node Entity rectangle {
 		size 0] 15;
 		font 16;
 	}
-	child hline {
-		position 0 30;
-		size 0];
-	}	
 }
 ```
 The above snippet also illustrates two other features, relative positioning and dimensioning of child elements. 
 
 The **position** of child elements (_x_, _y_) is relative to the parent figure and given in pixels. When writing a **%** after one of the coordinates, we are denoting that the position is calculated as a proportion of the parent dimension (in the example, 50% corresponds to center horizontally). In these case, the range of valid values is within [0, 100]. Concerning **size**, we may write a **]** after the values to denote that the dimension is attached to the opposite end (right for width, bottom for height), implying that if the node is redimensioned the child grows accordingly. 
 
-### _node containment_
-Nodes may contain other nodes. This is achieved by having one of its child elements having a **contains** declaration that refers to a _containment reference_ of the node class, analogously to the case of diagram explained previously. The following snippet presents an **invisible** child element of _Entity_ node to hold its _attributes_.
+### contains
+Nodes may hold other nodes (containment). This is achieved by having a **contains** declaration that refers to a _containment reference_ of the node class, either in the top-level figure or in one of its child figures. The following snippet demonstrates an **invisible** child figure of _Entity_ node to hold its _attributes_.
 
 ```
 node Entity rectangle {
@@ -96,20 +91,18 @@ node Entity rectangle {
 	}
 }
 ```
+This example also illustrates the **layout** declaration, which defines how the children of a figure are placed. In this example, we are defining that the contained elements are going to be organized vertically. 
 
-**layout**
-
-Even if the _Entity_ node defines a placeholder for _Attribute_ objects, we haven't so far defined how these are represented. This is achieved by defining a separate **node** element for describing how _Attribute_ objects are depicted, as showed in the following snippet. 
+Even if the _Entity_ node defines a placeholder for _Attribute_ objects, we haven't so far defined how these are represented. This is achieved by defining a separate **node** element for describing how _Attribute_ objects are depicted, as showed in the following snippet.
 ```
 node Attribute label {
-	size 10] 20;
 	text "- " edit: name " : " type;
+	size 10] 20;
 	font 14;
 	align left;
 }
 ```
-mixed text
-
+This example also illustrates how to combine static and dynamic content in the **text** value.
 
 ### link reference
 ```
