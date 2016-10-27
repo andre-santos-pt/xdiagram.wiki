@@ -62,14 +62,14 @@ node Entity rectangle {
 The first items enclosed in the **node** declaration are the visual features of the referred figure, such as **size** (in pixels: _width_ _height_), **background** color, etc. Not all figures have the same features, for instance, only the **rectangle** figure has the **corner** feature for defining round corners (as shown in the example). One may use **invisible** figures, which are particularly useful to form a composition of regular figures.
 
 ### child
-Nodes may contain **child** figures, which are defined after the enumeration of visual features. These child figures will be contained in the parent figure of the node. The enclosed declarations of child elements are given in the same manner as in **node**. The attributes of class that the node is representing may be referred in the features of both the top-level child figures. The following example shows two child figures of the _Entity_ node, namely a **label** for the entity name, and an horizontal line (**hline**) below. The label **text** refers to the attribute _name_ of _Entity_.
+Nodes may contain **child** figures, which are defined after the enumeration of visual features. These child figures will be contained in the parent figure of the node. The enclosed declarations of child elements are given in the same manner as in **node**. The attributes of class that the node is representing may be referred in the features of both the top-level child figures. The following example demonstrates a child figure of the _Entity_ node, namely a **label** for the entity name. The label **text** display the value of the attribute _name_ of _Entity_.
 ```
 node Entity rectangle {
 	...	
 	child label {
 		position 50% 15;
 		text name;
-		size 150 15;
+		size 0] 15;
 		font 16;
 	}
 	child hline {
@@ -80,9 +80,7 @@ node Entity rectangle {
 ```
 The above snippet also illustrates two other features, relative positioning and dimensioning of child elements. 
 
-The **position** of child elements (_x_, _y_) is relative to the parent figure and given in pixels. When writing a **%** after one of the coordinates, we are denoting that the position is a proportion of the parent (in the example, 50% corresponds to the horizontal middle). In this case, the range of valid values is within [0, 100]. 
-
-Concerning **size**, we may write a **]** after the values to denote that the dimension is attached to the opposite end (right for width, bottom for height). In the example, the horizontal line size (only one dimension) is attached to the right of the parent rectangle, implying that if the node is redimensioned the line grows accordingly. 
+The **position** of child elements (_x_, _y_) is relative to the parent figure and given in pixels. When writing a **%** after one of the coordinates, we are denoting that the position is calculated as a proportion of the parent dimension (in the example, 50% corresponds to center horizontally). In these case, the range of valid values is within [0, 100]. Concerning **size**, we may write a **]** after the values to denote that the dimension is attached to the opposite end (right for width, bottom for height), implying that if the node is redimensioned the child grows accordingly. 
 
 ### _node containment_
 Nodes may contain other nodes. This is achieved by having one of its child elements having a **contains** declaration that refers to a _containment reference_ of the node class, analogously to the case of diagram explained previously. The following snippet presents an **invisible** child element of _Entity_ node to hold its _attributes_.
