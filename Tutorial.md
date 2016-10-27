@@ -1,6 +1,8 @@
-This is a tutorial for experimenting with Xdiagram. We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model. 
+# Tutorial
+
+This is a tutorial that goes through the main features of Xdiagram.  
 ----
-1 Import the our example [Ecore project](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualModelEclipseProj.zip) into your workspace.
+1 We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model.Import our example [Ecore project](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualModelEclipseProj.zip) into your workspace.
 
 2 Select the **.ecore** file on the project, and create a new Xdiagram project.
 
@@ -14,7 +16,7 @@ Select the root class of the diagram, namely _Package_.
 
 ![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/newproj2.png)
 
-3 The specification of the diagram is on the generated **.xdia** file, which we will progressively complete.
+3 The specification of the diagram is on the generated **.xdia** file, which we will progressively complete in this tutorial.
 
 ```
 metamodel {
@@ -27,16 +29,15 @@ diagram Package {
 }
 ```
 ----
-The following figure presents a diagrammatic view of the Ecore model for which we are going to define a diagram for. The following code snippets will have hard links to the elements of the Ecore model.
+The following code snippets will have hard links to the elements of an Ecore model. The following figure presents a diagrammatic view of the selected Ecore model for which we are going to define a diagram. 
 
 ![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualmodel.png)
 
 ----
 ### metamodel
-The header **metamodel** is mandatory and relates to the Ecore model. The **plugin-id** refers to the id of the plugin that contains the Ecore model for which we are defining a diagram. The **ecore-file** is the relative path inside that plugin to the **.ecore** file. 
-- This information has to be accurate given that it will be used to bind the Xdiagram elements to the Ecore model.
-- Primarily, Xdiagram will try to load the .ecore from the workspace, by matching project name with **plugin-id** and locating the Ecore model according to **ecore-file**. This will be the typical case in development settings where both the Ecore and Xdiagram models are co-located in the workspace.
-- When running the diagram editors, the Ecore model is locaced the workbench by plugin id.
+The header **metamodel** is mandatory and relates to the Ecore model. The **plugin-id** refers to the id of the plugin that contains the Ecore model for which we are defining the diagram. The **ecore-file** is the relative path within that plugin to the Ecore file (**.ecore**). 
+- This information has to be accurate given that it will be used to bind the Xdiagram elements to the Ecore model. Broken links will result in compilation errors.
+- Primarily, Xdiagram will try to load the .ecore from the workspace, by matching project name with **plugin-id** and locating the Ecore model according to **ecore-file**. This will be the typical case in development settings where both the Ecore and Xdiagram models are co-located in the workspace. Otherwise, when running the diagram editors, the Ecore model is located by plugin id.
 
 ### diagram
 Immediately after the **metamodel** header, we have to define the **diagram** element . This is a single element that has to be defined in every Xdiagram specification. In our example, _Package_ is the root class, implying that an instance of the diagram represents an instance of _Package_. 
