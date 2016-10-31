@@ -66,7 +66,7 @@ Nodes may contain **child** figures, which are defined after the enumeration of 
 node Entity rectangle {
 	...	
 	child label {
-		position 50% 15;
+		position 0] 15;
 		text name;
 		size 0] 15;
 		font 16;
@@ -75,7 +75,7 @@ node Entity rectangle {
 ```
 The above snippet also illustrates two other features, relative positioning and dimensioning of child elements. 
 
-The **position** of child elements (_x_, _y_) is relative to the parent figure and given in pixels. When writing a **%** after one of the coordinates, we are denoting that the position is calculated as a proportion of the parent dimension (in the example, 50% corresponds to center horizontally). In these case, the range of valid values is within [0, 100]. Concerning **size**, we may write a **]** after the values to denote that the dimension is attached to the opposite end (right for width, bottom for height), implying that if the node is redimensioned the child grows accordingly. 
+The **position** of child elements (_x_, _y_) is relative to the parent figure and given in pixels. When writing a **%** after one of the coordinates, we are denoting that the position is calculated as a proportion of the parent dimension (in the example, 50% corresponds to center horizontally). In these case, the range of valid values is within [0, 100]. Concerning **size**, one may write a **]** after the values to denote that the dimension is attached to the opposite end (right for width, bottom for height), implying that if the parent figure is redimensioned the child grows accordingly. 
 
 ### contains
 Nodes may hold other nodes (containment). This is achieved by having a **contains** declaration that refers to a _containment reference_ of the node class, either in the top-level figure or in one of its child figures. The following snippet demonstrates an **invisible** child figure of _Entity_ node to hold its _attributes_.
@@ -96,8 +96,8 @@ This example also illustrates the **layout** declaration, which defines how the 
 Even if the _Entity_ node defines a placeholder for _Attribute_ objects, we haven't so far defined how these are represented. This is achieved by defining a separate **node** element for describing how _Attribute_ objects are depicted, as showed in the following snippet.
 ```
 node Attribute label {
-	text "- " edit: name " : " type;
-	size 10] 20;
+	text "- " name " : " type;
+	size 0] 20;
 	font 14;
 	align left;
 }
@@ -107,10 +107,7 @@ This example also illustrates how to combine static and dynamic content in the *
 ### link reference
 ```
 link reference Entity.extends {
-	foreground black;
 	decorator 100% triangle {
- 		foreground black;
- 		background white;
 		size 20 20;
 	}	 
 }
@@ -120,22 +117,8 @@ link reference Entity.extends {
 ### link class
 ```
 link class Association source Entity.associations target to {
-	decorator 0% rhombus {
-		size 20 20;
-		background black if type = COMPOSITION;
-		background white if type = AGGREGATION;
-		invisible if type = REFERENCE;
-	}
 	decorator 50% label {
 		text name;
-	}
-	decorator 85% label {
-		text cardinality;
-		font 16;
-	}	
-	decorator 100% arrow {
-		invisible if type <> REFERENCE;
-		size 10 10;
 	}
 }
 ```
@@ -151,10 +134,6 @@ link class Association source Entity.associations target to {
 		background black if type = COMPOSITION;
 		background white if type = AGGREGATION;
 		invisible if type = REFERENCE;
-	}
-	decorator 100% arrow {
-		invisible if type <> REFERENCE;
-		size 10 10;
 	}
 }
 ```
