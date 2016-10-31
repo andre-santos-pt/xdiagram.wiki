@@ -69,3 +69,6 @@ node Attribute label {
 }
 ```
 This example also illustrates how to combine static and dynamic content in the **text** value.
+
+---
+You may now continue to [[part 3|Tutorial-(part-3,-links-and-conditionals)]] of this tutorial.
