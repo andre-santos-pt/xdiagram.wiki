@@ -24,10 +24,10 @@ node Entity rectangle {
 	background white;
 }
 ```
-The first items enclosed in the **node** declaration are the visual features of the referred figure, such as **size** (in pixels: _width_ _height_), **background** color, etc. Not all figures have the same features, for instance, only the **rectangle** figure has the **corner** feature for defining round corners (as shown in the example). One may use **invisible** figures, which are particularly useful to form a composition of regular figures.
+The first items enclosed in the **node** declaration are the visual properties of the figure, such as **size** (in pixels: _width_ _height_), **background** color, etc. Not all figures have the same properties, for instance, only the **rectangle** figure has the **corner** property for defining round corners (as shown in the example). One may use **invisible** figures, which are particularly useful to form a composition of regular figures.
 
 ### child
-Nodes may contain **child** figures, which are defined after the enumeration of visual features. These child figures will be contained in the parent figure of the node. The enclosed declarations of child elements are given in the same manner as in **node**. The attributes of class that the node is representing may be referred in the features of both the top-level child figures. The following example demonstrates a child figure of the _Entity_ node, namely a **label** for the entity name. The label **text** display the value of the attribute _name_ of _Entity_.
+Nodes may contain **child** figures, which are defined after the enumeration of visual properties. These child figures will be contained in the parent figure of the node. The enclosed declarations of child elements are given in the same manner as in **node**. The attributes of the class that the node is representing may be referred in the properties of both the top-level and child figures. The following example demonstrates a child figure of the _Entity_ node, namely a **label** for the entity name. The label **text** display the value of the attribute _name_ of _Entity_.
 ```
 node Entity rectangle {
 	...	
