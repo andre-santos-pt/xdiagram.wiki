@@ -39,7 +39,9 @@ The header **metamodel** is mandatory and relates to the Ecore model. The **plug
 
 ---
 At this point you should be able to launch an Eclipse instance that includes both plugins (ecore and xdiagram project).
+
 1 Create a new project.
+
 2 Create a new (Graphiti) diagram file on that project.
 
 ![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/newdiagram0.png)
