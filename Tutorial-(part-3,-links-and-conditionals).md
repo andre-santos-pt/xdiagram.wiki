@@ -11,9 +11,9 @@ are attached at a given position [0-100]: at zero they are placed next to the li
 ```
 link reference Entity.extends {
 	linestyle dashed;
-	foreground black;
-	decorator 100% triangle {
+	decorator triangle {
 		size 20 20;
+	 	position 100%;
 	}	 
 }
 ```
@@ -24,8 +24,9 @@ link reference Entity.extends {
 In order to illustrate how a **reference** can be mapped to a diagram **link**, the following snippet contains a declaration that states that the class _Association_ is represented as a link. In this case, we have to provide the **source** _containment reference_ that holds the objects, namely _associations_ of _Entity, as well as the **target** _unary reference_ owned by the link class that points to the connected object, namely _to_ of _Association_. In this way, the links are established between two _Entity_ objects (source and target have the same type). 
 ```
 link class Association source Entity.associations target to {
-	decorator 50% label {
+	decorator label {
 		text name;
+	 	position 50%;
 	}
 }
 ```
@@ -35,8 +36,9 @@ Every visual property (size, colors, etc) may have a condition to determine **if
 ```
 link class Association source Entity.associations target to {
 	...	
-	decorator 0% rhombus {
+	decorator rhombus {
 		size 20 20;
+	 	position 100%;
 		background black if type = COMPOSITION;
 		background white if type = AGGREGATION;
 		invisible if type = REFERENCE;
