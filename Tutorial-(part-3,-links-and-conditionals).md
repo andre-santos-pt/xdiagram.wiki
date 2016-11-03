@@ -12,8 +12,8 @@ are attached at a given position [0-100]: at zero they are placed next to the li
 link reference Entity.extends {
 	linestyle dashed;
 	decorator triangle {
-		size 20 20;
 	 	position 100%;
+		size 20 20;
 	}	 
 }
 ```
@@ -25,8 +25,8 @@ In order to illustrate how a **reference** can be mapped to a diagram **link**, 
 ```
 link class Association source Entity.associations target to {
 	decorator label {
-		text name;
 	 	position 50%;
+		text name;
 	}
 }
 ```
@@ -37,8 +37,8 @@ Every visual property (size, colors, etc) may have a condition to determine **if
 link class Association source Entity.associations target to {
 	...	
 	decorator rhombus {
-		size 20 20;
 	 	position 100%;
+		size 20 20;
 		background black if type = COMPOSITION;
 		background white if type = AGGREGATION;
 		invisible if type = REFERENCE;
