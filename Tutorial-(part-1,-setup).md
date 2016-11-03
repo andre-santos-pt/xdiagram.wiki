@@ -4,6 +4,8 @@ This is a tutorial that goes through the main features of Xdiagram.
 - [[part 2|Tutorial-(part-2,-diagram-and-nodes)]], diagrams and nodes
 - [[part 3|Tutorial-(part-3,-links-and-conditionals)]], links and conditionals
 
+You can find the complete source of this example [here](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualmodel.xdia) (with a bit additional content).
+
 ----
 1 We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model.Import our example [Ecore project](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualModelEclipseProj.zip) into your workspace.
 
