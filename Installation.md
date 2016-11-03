@@ -12,4 +12,4 @@ __Note:__ Xdiagram is a research prototype, not a fully-fledged product. Althoug
 ### Getting started
 * Select an **.ecore** file, and use the context menu to create a new Xdiagram project (_New_ > _Project..._ > _Xdiagram_ > _Xdiagram Project_)
 
-If the Xdiagram project was successfully created, you should have it up and running. For detailed information you can follow our [[Tutorial-(part-1,-setup)]].
+If the Xdiagram project was successfully created, you should have it up and running. For detailed information you can follow our [[Tutorial|Tutorial-(part-1,-setup)]].
