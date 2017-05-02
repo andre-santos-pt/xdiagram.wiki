@@ -4,22 +4,22 @@ This is a tutorial that goes through the main features of Xdiagram.
 - [[part 2|Tutorial-(part-2,-diagram-and-nodes)]], diagrams and nodes
 - [[part 3|Tutorial-(part-3,-links-and-conditionals)]], links and conditionals
 
-You can find the complete source of this example [here](https://www.dropbox.com/s/apzsnondox8t8ux/conceptualmodel.xdia?dl=0) (with a bit additional content).
+You can find the complete source of this example [here](http://andre-santos-pt.github.io/xdiagram/conceptualmodel.xdia) (with a bit additional content).
 
 ----
-1 We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model.Import our example [Ecore project](https://www.dropbox.com/s/naky6n55p5ven5e/conceptualModelEclipseProj.zip?dl=0) into your workspace.
+1 We'll use an existing Ecore project, whose model represents a simplified version of a conceptual model.Import our example [Ecore project](http://andre-santos-pt.github.io/xdiagram/conceptualModelEclipseProj.zip) into your workspace.
 
 2 Select the **.ecore** file on the project, and create a new Xdiagram project.
 
-![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/newproj0.png)
+![](http://andre-santos-pt.github.io/xdiagram/newproj0.png)
 
 3 Select the Xdiagram project from the _Xdiagram_ category.
 
-![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/newproj1.png)
+![](http://andre-santos-pt.github.io/xdiagram/newproj1.png)
 
 4 Select the root class of the diagram, namely _Package_. 
 
-![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/newproj2.png)
+![](http://andre-santos-pt.github.io/xdiagram/newproj2.png)
 
 5 The wizard creates a project that wires Xdiagram and Graphiti, through a few extension points (plugin.xml), which you should not need to edit those. The project does not generate any code. The specification of the diagram is to be given in the generated **.xdia** file, which we will progressively complete in this tutorial.
 
@@ -46,10 +46,10 @@ At this point you should be able to launch an Eclipse instance that includes bot
 
 2 Create a new (Graphiti) diagram file on that project.
 
-![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/newdiagram0.png)
+![](http://andre-santos-pt.github.io/xdiagram/newdiagram0.png)
 
 The diagram type _conceptualmodel_ should be available from the list.
-![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/newdiagram1.png)
+![](http://andre-santos-pt.github.io/xdiagram/newdiagram1.png)
 
 ---
 You may now continue to the [[part 2|Tutorial-(part-2,-diagram-and-nodes)]] of this tutorial.
