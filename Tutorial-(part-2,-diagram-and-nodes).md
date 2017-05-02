@@ -1,4 +1,4 @@
-![](https://dl.dropboxusercontent.com/u/15417404/xiagram/www/conceptualmodel.png)
+![](http://andre-santos-pt.github.io/xdiagram/conceptualmodel.png)
 
 The following code snippets will have hard links to the elements of an Ecore model. The figure above presents a diagrammatic view of the selected Ecore model for which we are going to define a diagram. 
 
